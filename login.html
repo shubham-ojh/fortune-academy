@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Fortune Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="New Logo.png" alt="Fortune Academy" class="nav-logo"> Fortune Academy
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="nda.html">NDA Special Wing</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <section class="inquiry" style="max-width: 520px; margin-top: 3rem;">
+    <h2 class="section-title">Welcome back</h2>
+    <p class="section-subtitle">Login to continue booking demos and viewing saved details.</p>
+    <div class="inquiry-wrap">
+      <div class="form-success" id="login-success">
+        <p><strong>Login successful!</strong> You are now signed in.</p>
+      </div>
+      <form id="login-form" class="inquiry-form">
+        <label for="li-email">Email *</label>
+        <input type="email" id="li-email" name="email" required placeholder="you@example.com">
+
+        <label for="li-password">Password *</label>
+        <input type="password" id="li-password" name="password" required placeholder="Your password">
+
+        <p id="login-error" style="color:#b91c1c; font-size:0.85rem; min-height:1.2rem;"></p>
+
+        <button type="submit">Login</button>
+        <p style="margin-top:0.75rem; font-size:0.9rem; text-align:center;">
+          New to Fortune Academy? <a href="signup.html">Create an account</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© Fortune Academy. Premier coaching for Boards, IIT-JEE, KCET & NDA.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      if (toggle && links) {
+        toggle.addEventListener('click', function () {
+          links.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            if (window.innerWidth <= 768) links.classList.remove('open');
+          });
+        });
+      }
+
+      var form = document.getElementById('login-form');
+      var success = document.getElementById('login-success');
+      var errorEl = document.getElementById('login-error');
+
+      function getUsers() {
+        try {
+          return JSON.parse(localStorage.getItem('fortuneUsers') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      if (form && success) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          errorEl.textContent = '';
+
+          var email = document.getElementById('li-email').value.trim().toLowerCase();
+          var password = document.getElementById('li-password').value;
+
+          if (!email || !password) {
+            errorEl.textContent = 'Please fill all required fields.';
+            return;
+          }
+
+          var users = getUsers();
+          var found = users.find(function (u) {
+            return u.email === email && u.password === password;
+          });
+
+          if (!found) {
+            errorEl.textContent = 'Invalid email or password. Please try again.';
+            return;
+          }
+
+          localStorage.setItem('fortuneCurrentUser', JSON.stringify({ name: found.name, email: found.email }));
+
+          form.classList.add('hide');
+          success.classList.add('show');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+

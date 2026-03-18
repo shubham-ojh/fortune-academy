@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results – Fortune Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="New Logo.png" alt="Fortune Academy" class="nav-logo"> Fortune Academy
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="nda.html">NDA Special Wing</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Results &amp; Toppers</h1>
+      <p class="hero-sub">Consistent performance in Boards, IIT-JEE, KCET and NDA selections.</p>
+    </div>
+  </header>
+
+  <section class="results">
+    <h2 class="section-title">Student Achievements</h2>
+    <p class="section-subtitle">A snapshot of some of our recent toppers.</p>
+    <div class="topper-carousel">
+      <div class="topper-card">
+        <div class="photo">A</div>
+        <h4>Arjun S.</h4>
+        <p class="exam">JEE Advanced</p>
+        <p class="score">AIR 847 · IIT Bombay</p>
+      </div>
+      <div class="topper-card">
+        <div class="photo">P</div>
+        <h4>Priya M.</h4>
+        <p class="exam">KCET</p>
+        <p class="score">Rank 124 · B.Tech CSE</p>
+      </div>
+      <div class="topper-card">
+        <div class="photo">V</div>
+        <h4>Vikram R.</h4>
+        <p class="exam">NDA</p>
+        <p class="score">Selected · Army</p>
+      </div>
+      <div class="topper-card">
+        <div class="photo">K</div>
+        <h4>Kavya N.</h4>
+        <p class="exam">Class 10 Boards</p>
+        <p class="score">98% · State Topper</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faculty">
+    <h2 class="section-title">Mentors Behind the Results</h2>
+    <p class="section-subtitle">Experienced teachers who guide students from day one.</p>
+    <div class="faculty-grid">
+      <div class="faculty-card">
+        <div class="avatar">R.K</div>
+        <h3>Alok kumar singh</h3>
+        <p class="qual">Ex- M S Ramaiya institute of technology · 18+ Years</p>
+        <p>Physics &amp; JEE Advanced</p>
+      </div>
+      <div class="faculty-card">
+        <div class="avatar">S.M</div>
+        <h3>Shubham</h3>
+        <p class="qual">B.Tech Mathematics · 5+ Years</p>
+        <p>Maths – Boards &amp; JEE</p>
+      </div>
+      <div class="faculty-card">
+        <div class="avatar">A.P</div>
+        <h3>Vinod kumar</h3>
+        <p class="qual">Ex-NDA · 12+ Years</p>
+        <p>NDA Special Wing</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© Fortune Academy. Results for Boards, IIT-JEE, KCET &amp; NDA.</p>
+    <p style="margin-top: 0.5rem;"><a href="contact.html">Contact Us</a></p>
+  </footer>
+
+  <div class="sticky-cta">
+    <a href="tel:+919876543210" class="call"><span class="icon">📞</span> <span>Call Now</span></a>
+    <a href="https://wa.me/919876543210" class="whatsapp" target="_blank" rel="noopener"><span class="icon">💬</span> <span>WhatsApp</span></a>
+  </div>
+
+  <script>
+    (function() {
+      var toggle = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      if (toggle && links) {
+        toggle.addEventListener('click', function() {
+          links.classList.toggle('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+

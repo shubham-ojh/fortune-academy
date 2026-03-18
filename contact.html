@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Demo – Fortune Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-brand">
+      <img src="New Logo.png" alt="Fortune Academy" class="nav-logo"> Fortune Academy
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="nda.html">NDA Special Wing</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Book a Free Demo</h1>
+      <p class="hero-sub">Share your details and our team will call you back to schedule a session.</p>
+    </div>
+  </header>
+
+  <section class="inquiry">
+    <h2 class="section-title">Request a Callback</h2>
+    <p class="section-subtitle">Parents: please enter your contact details and student information.</p>
+    <div class="inquiry-wrap">
+      <div class="form-success" id="form-success">
+        <p><strong>Thank you!</strong> We’ll call you shortly to fix your free demo.</p>
+      </div>
+      <form id="inquiry-form" class="inquiry-form">
+        <label for="name">Parent / Guardian Name *</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="10-digit mobile">
+
+        <label for="student">Student Class / Exam</label>
+        <select id="student" name="student">
+          <option value="">Select</option>
+          <option value="5-7">Class 5–7</option>
+          <option value="8-10">Class 8–10 (Boards)</option>
+          <option value="11-12">Class 11–12 (Science)</option>
+          <option value="jee">IIT-JEE</option>
+          <option value="kcet">KCET</option>
+          <option value="nda">NDA</option>
+        </select>
+
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="3" placeholder="Any specific query or preferred time for callback"></textarea>
+
+        <button type="submit">Request Callback</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© Fortune Academy. Contact &amp; Demo Bookings.</p>
+  </footer>
+
+  <div class="sticky-cta">
+    <a href="tel:+919876543210" class="call"><span class="icon">📞</span>9341237761 <span>Call Now</span></a>
+    <a href="https://wa.me/919876543210" class="whatsapp" target="_blank" rel="noopener"><span class="icon">💬</span>9341237761 <span>WhatsApp</span></a>
+  </div>
+
+  <script>
+    (function() {
+      var toggle = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      if (toggle && links) {
+        toggle.addEventListener('click', function() {
+          links.classList.toggle('open');
+        });
+      }
+
+      var form = document.getElementById('inquiry-form');
+      var success = document.getElementById('form-success');
+      if (form && success) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          form.classList.add('hide');
+          success.classList.add('show');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
